@@ -1,0 +1,854 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NOGUポートフォリオ</title>
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <link rel="shortcut icon" href="images/favicon.ico">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <link href="css/lightbox.min.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" type="text/css" href="css/font-awesome/css/fontawesome-all.min.css">
+  <link href="css/jquery.bxslider.min.css" rel="stylesheet" type="text/css">
+  <link href="css/top.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,700" rel="stylesheet">
+  <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+  <script type="text/javascript" src="js/jquery.bxslider.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="js/lightbox.min.js"></script>
+  <script type="text/javascript" src="js/jquery.matchHeight.js"></script>
+  <script type="text/javascript" src="js/geometryangle.min.js"></script>
+
+  <script>
+    //事例ボックス高さ調整
+    $(function(){
+      　　$('.case_box').matchHeight();
+    });
+  </script>
+
+  <script>
+     //移動時左上ロゴ表示
+     function init() {
+    // スクロールして何ピクセルでアニメーションさせるか
+    var px_change   = 300;
+
+    // スクロールのイベントハンドラを登録
+    window.addEventListener('scroll', function(e){
+        // 変化するポイントまでスクロールしたらクラスを追加
+        if ( $(window).scrollTop() > px_change ) {
+          $("#logo").addClass("smaller");
+
+
+        // 変化するポイント以前であればクラスを削除
+      } else if ( $("#logo").hasClass("smaller") ) {
+        $("#logo").removeClass("smaller");
+      }
+    });
+  }
+  window.onload = init();
+</script>
+
+<script>
+   //ページトップ
+   $(function() {
+    var topBtn = $('.page-top');    
+    topBtn.hide();
+    //スクロールが100に達したらボタン表示
+    $(window).scroll(function () {
+      if ($(this).scrollTop() > 100) {
+        topBtn.fadeIn();
+      } else {
+        topBtn.fadeOut();
+      }
+    });
+    //スクロールしてトップ
+    topBtn.click(function () {
+      $('body,html').animate({
+        scrollTop: 0
+      }, 500);
+      return false;
+    });
+  });
+
+</script>
+
+
+
+<script>
+  //カレントスタイル変更
+  $(document).ready(function(){
+   $('#web').click(function (){
+    $('#main').removeClass('leaflet web pamphlet movie other');
+    $('#main').addClass('web');
+  });
+ });
+
+  $(document).ready(function(){
+   $('#leaflet').click(function (){
+     $('#main').removeClass('leaflet web pamphlet movie other');
+     $('#main').addClass('leaflet');
+   });
+ });
+
+  $(document).ready(function(){
+   $('#pamphlet').click(function (){
+     $('#main').removeClass('leaflet web pamphlet movie other');
+     $('#main').addClass('pamphlet');
+   });
+ });
+
+  $(document).ready(function(){
+   $('#movie').click(function (){
+    $('#main').removeClass('leaflet web pamphlet movie other');
+    $('#main').addClass('movie');
+  });
+ });
+
+  $(document).ready(function(){
+   $('#other').click(function (){
+     $('#main').removeClass('leaflet web pamphlet movie other');
+     $('#main').addClass('other');
+   });
+ });
+
+  $(document).ready(function(){
+   $('#profile').click(function (){
+     $('#main').removeClass('leaflet web pamphlet movie other');
+   });
+ });
+</script>
+
+<script>
+ $(function(){
+   //ナビカレントスタイル変更
+    var margin = 100,   //ウインドウ上部からどれぐらいの位置で変化させるか
+    sectionTop = new Array, //sectionのTop位置格納用
+    current = -1;   //現在のカレント位置
+
+    //(1)各sectionの縦位置を取得
+    $('.target').each(function(i) {
+      sectionTop[i] = $(this).offset().top;
+    });
+
+    //init
+    changeNavCurrent(0);
+
+    //スクロールした時の処理
+    $(window).scroll(function(){
+      scrollY = $(window).scrollTop();
+
+        //(2)各セクションの位置とスクロール位置を比較して、条件にあったらchangeNavCurrentを実行
+        for (var i = sectionTop.length - 1 ; i >= 0; i--) {
+          if (scrollY > sectionTop[i] - margin) {
+            changeNavCurrent(i);
+            break;
+          }
+        };
+      });
+    //(3)ナビの処理
+    function changeNavCurrent(curNum) {
+      if (curNum != current) {
+        current = curNum;
+            curNum2 = curNum + 1;//HTML順序用
+            $('.nav li').removeClass('on');
+            $('.nav li:nth-child(' + curNum2 +')').addClass('on');
+          }
+        };
+      });
+    </script>
+
+
+    <script>
+      $(function () {
+          //バックアニメーション表示
+          $('body').Geometryangle({
+            mesh: {background:'rgba(255, 255, 255, 1)'},
+            lights: [{ambient:'rgb(180,180,180)', diffuse:'rgb(200,200,200)'}],
+            line: {fill:'rgba(20,0,30,0.7)', draw:false},
+            vertex: {radius:3, fill:'rgba(20,0,30,0.7)', draw:true}
+          });
+        });
+
+      </script>
+      <script>
+  //ページ内スムーズリンク
+  $(function(){
+   // #で始まるアンカーをクリックした場合に処理
+   $('a[href^="#"]').click(function() {
+    var speed = 400;
+    var href= $(this).attr("href");
+    var target = $(href == "#" || href == "" ? 'html' : href);
+    var position = target.offset().top
+    $('body,html').animate({scrollTop:position}, speed, 'swing');
+    return false;
+  });
+ });
+</script>
+</head>
+<body>
+
+  <!--wrapここから-->
+  <div id="wrap">
+    <!--sidebarここから-->
+
+    <div class="snav_bg visible-xs">
+      <ul class="nav">
+        <li><a id="profile" href="#section1"><i class="fas fa-user"></i>プロフィール</a></li>
+        <li><a id="web" href="#section2"><i class="fas fa-laptop"></i>ウェブサイト</a></li>
+        <li><a id="leaflet" href="#section3"><i class="fas fa-file"></i>リーフレット</a></li>
+        <li><a id="pamphlet" href="#section4"><i class="fab fa-leanpub"></i>パンフレット</a></li>
+        <li><a id="movie" href="#section5"><i class="fas fa-film"></i>ムービー</a></li>
+        <li><a id="other" href="#section6"><i class="fas fa-comment-dots"></i>その他</a></li>
+      </ul>
+    </div>
+
+
+
+    <div id="sidebar">
+     <!--navここから-->
+     <div class="nav_bg">
+      <ul class="nav">
+        <li><a id="profile" href="#section1"><i class="fas fa-user"></i>プロフィール<br>
+          <span>profile</span></a></li>
+          <li><a id="web" href="#section2"><i class="fas fa-laptop"></i>ウェブサイト<br>
+            <span>website</span></a></li>
+            <li><a id="leaflet" href="#section3"><i class="fas fa-file"></i>リーフレット<br>
+              <span>leaflet</span></a></li>
+              <li><a id="pamphlet" href="#section4"><i class="fab fa-leanpub"></i>パンフレット<br>
+                <span>pamphlet</span></a></li>
+                <li><a id="movie" href="#section5"><i class="fas fa-film"></i>ムービー<br>
+                  <span>movie</span></a></li>
+                  <li><a id="other" href="#section6"><i class="fas fa-comment-dots"></i>その他<br>
+                    <span>other</span></a></li>
+                  </ul>
+                </div>
+                <!--ここまでnav--> 
+
+              </div>
+              <!--ここまでsidebar--> 
+
+              <!--メインここから-->
+              <div id="main">
+                <p id="logo">NOGU <span>Portfolio</span></p>
+
+
+
+                <!--siction1ここから-->
+                <section id="section1" class="target">
+                  <h1>NOGU <span>Portfolio</span><br><small>NOGUポートフォリオ</small></h1>
+
+                  <p class="catch">マーケティング、デザインを突き詰め、集客に貢献致します。</p>
+                  <div class="prof row">
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 coment">
+                      <p>この度は、私の制作事例サイトをご覧いただき、ありがとうございます。<br>初めまして、「ノグ」と申します。</p>
+                      <p>私はグラフィックデザイナー、企業の広報・WEBマーケティング担当として広告・広報業務を中心に働いてまいりました。</p>
+                      <p>今後はWEBを通じて、ユーザーとつながり信頼を高めながらコンバージョンにつなげることが重要だと痛感し、
+                       制作、WEBマーケティング、サイト改善を一貫して担当できるように精進していきたいと考えております。<br>
+                     一部ではありますが、私の簡単な経歴と制作事例の一部をご覧いただければ幸いでございます。</p>
+                   </div>
+
+                   <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 profimg"><img src="images/profimg.jpg">
+                   </div></div>
+
+                   <h2 class="h2_list">経歴</h2>
+                   <table class="table">
+                    <tbody>
+                      <tr>
+                        <th class="date">～平成18年9月</th>
+                        <td>サービス業を中心に勤務</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成18年9月</th>
+                        <td>職業訓練にて「グラフィックデザイン」を学ぶ</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成1９年2月</th>
+                        <td>不動産広告代理店にて「不動産戸建住宅」の折込広告制作を担当</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成23年6月</th>
+                        <td>創造社デザイン専門学校にて「Ｗebデザイン」を学ぶ</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成24年11月</th>
+                        <td>大型「歯科医院の「広報・ＷＥＢ制作・マーケティング」を担当</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成26年8月</th>
+                        <td><a href="https://www.waca.associates/jp/" target="blank">waca「ウェブ解析士マスター」を取得</a></td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成29年８月</th>
+                        <td>TechAcademy「Wordpressコース」修了</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成29年10月</th>
+                        <td>創造社デザイン専門学校にて「PHPの基礎、ワードプレス」を学ぶ</td>
+                      </tr>
+                      <tr>
+                        <th class="date">平成29年12月</th>
+                        <td><a href="http://www.webdesign.gr.jp/" target="blank">国家試験「2級ウェブデザイン技能士」</a>に合格</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+
+                  <h2 class="h2_list">スキル</h2>
+                  <div class="row skill">
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                      <table class="table">
+                        <thead><tr>アプリケーション</tr></thead>
+                        <tbody>
+                          <tr>
+                            <th class="date"><img src="images/illustrator.png" width="40px">llustrator</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/photoshop.png" width="40px">Photoshop</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/dreamweaver.png" width="40px">Dreamweaver</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/fireworks.png" width="40px">fireworks</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/premiere pro.png" width="40px">premiere</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/word.png" width="40px">word</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/excel.png" width="40px">excel</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i></td>
+                          </tr>
+                          <tr>
+                            <th class="date"><img src="images/powerpoint.png" width="40px">powerpoint</th>
+                            <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                          </tr>
+
+                        </tbody>
+                      </table>
+
+                      <h2 class="h2_list">趣味</h2>
+
+                      <table class="table">
+                        <tbody>
+                          <tr>
+                            <td>デジタルカメラ、イラスト、マグボット製作、ギター</td>
+
+                          </tr>
+                        </tbody>
+                      </table>
+
+
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                      <table class="table">
+                        <tr>
+                          <thead>言語</thead></tr>
+                          <tbody>
+                            <tr>
+                              <th class="date"><img src="images/html.png" width="40px">html</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                            </tr>
+                            <tr>
+                              <th class="date"><img src="images/css.png" width="40px">css</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i></td>
+                            </tr>
+                            <tr>
+                              <th class="date"><img src="images/js.png" width="40px">javascript</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                            </tr>
+                            <tr>
+                              <th class="date"><img src="images/php.png" width="40px">php</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                            </tr>
+                            <tr>
+                              <th class="date"><img src="images/mysql.png" width="40px">mysql</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                            </tr>
+                            <tr>
+                              <th class="date"><img src="images/wordpress.png" width="40px">wordpress</th>
+                              <td><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star yellowstar"></i><i class="fas fa-star nostar"></i><i class="fas fa-star nostar"></i></td>
+                            </tr>
+
+
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+
+
+                  </section>
+                  <!--ここまでsection1--> 
+
+                  <!--siction2ここから-->
+                  <section id="section2" class="target contents contents2">
+                    <div class="contents_inner">
+                     <h2><i class="fas fa-laptop"></i>ウェブサイト制作事例</h2>
+                     <div class="row">
+
+                      <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                        <div class="case_box">
+                          <h3>新開工具製作所</h3>
+                          <figure><img src="images/data/sinkai.jpg" target="blank">
+                            <a href="https://shinkaitool.com/" target="blank"><figcaption>
+                              <p>サイトへ移動</p></figcaption></a>
+                            </figure>
+                            <dl>
+                              <dt>コンセプト</dt>
+                              <dd>パンフレットの代わりになるサイトとして、お探しの商品に早くたどり着けるか、また資料のダウンロードのしやすさを意識して作成しました。</dd>
+                              <dt>担当作業</dt>
+                              <dd>英語切れり変えＰＨＰ以外（ディレクション、デザイン、コーディング、写真撮影）</dd>
+                              <dt>制作時間</dt>
+                              <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                              <dt>工夫点</dt>
+                              <dd>デザインはすっきりとさせ、写真と商品の特徴がわかりやすくなるよう、図や写真を加工し使用しました。</dd>
+                            </dl>
+                            <div class="tosite"><a href="https://shinkaitool.com/" class="btn" target="blank">サイトを見る<i class="fas fa-caret-right"></i></a></div>
+                          </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                          <div class="case_box">
+                            <h3>Bar OUT-RUN</h3>
+                            <figure><img src="images/data/out-run.jpg">
+                              <a href="http://imoya.hungry.jp/outrun/" target="blank"><figcaption>
+                                <p>サイトへ移動</p></figcaption></a>
+                              </figure>
+                              <dl>
+                                <dt>コンセプト</dt>
+                                <dd>広々とした店内の雰囲気が伝わるよう写真を多用し、気軽に来たいと思えるよう店長の理念なども入れ制作しました。</dd>
+                                <dt>担当作業</dt>
+                                <dd>すべて（ディレクション、デザイン、コーディング、写真撮影）</dd>
+                                <dt>制作時間</dt>
+                                <dd>約32時間（図の作成、写真撮影加工を含む）</dd>
+                                <dt>工夫点</dt>
+                                <dd>お客さんの楽しい雰囲気を伝えられればと思い、インスタグラムのプラグインを追加</dd>
+                              </dl>
+                              <div class="tosite"><a href="http://imoya.hungry.jp/outrun/" class="btn" target="blank">サイトを見る<i class="fas fa-caret-right"></i></a></div>
+                            </div>
+                          </div>
+
+                          <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                            <div class="case_box">
+                              <h3>野口制作所（デモサイト）</h3>
+                              <figure><img src="images/data/noguchiwrokshop.jpg">
+                                <a href="https://noguchi-workshop.design/" target="blank"><figcaption>
+                                  <p>サイトへ移動</p></figcaption></a>
+                                </figure>
+                                <dl>
+                                  <dt>コンセプト</dt>
+                                  <dd>架空の広告代理店のサイトとして、制作事例を簡単に投稿できるようワードプレスで制作。</dd>
+                                  <dt>担当作業</dt>
+                                  <dd>すべて（ディレクション、デザイン、コーディング）</dd>
+                                  <dt>制作時間</dt>
+                                  <dd>約56時間（図の作成、写真撮影加工を含む）</dd>
+                                  <dt>工夫点</dt>
+                                  <dd>カテゴリー毎に投稿できるよう、テンプレートファイルを制作し、汎用テーマとして使いまわせるようシンプルなデザインにしました。</dd>
+                                </dl>
+                                <div class="tosite"><a href="https://noguchi-workshop.design/" class="btn" target="blank">サイトを見る<i class="fas fa-caret-right"></i></a></div>
+                              </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                              <div class="case_box">
+                                <h3>伝えたい！歯医者のブログ</h3>
+                                <figure><img src="images/data/ryouki_blog.jpg">
+                                  <a href="http://www.ryouki4181.com/blog/" target="blank"><figcaption>
+                                    <p>サイトへ移動</p></figcaption></a>
+                                  </figure>
+                                  <dl>
+                                    <dt>コンセプト</dt>
+                                    <dd>ロングテールでの流入を増やすためのオウンドメディアサイトとして作成。</dd>
+                                    <dt>担当作業</dt>
+                                    <dd>すべて（ディレクション、デザイン、コーディング）<br>※医療の記事内容は医療スタッフに依頼</dd>
+                                    <dt>制作時間</dt>
+                                    <dd>約16時間（テンプレート改編時間）</dd>
+                                    <dt>工夫点</dt>
+                                    <dd>記事を段落に分け読みやすくし、読み終わりに関連内容で医院の宣伝する作りにしました。</dd>
+                                  </dl>
+                                  <div class="tosite"><a href="http://www.ryouki4181.com/blog/" class="btn" target="blank">サイトを見る<i class="fas fa-caret-right"></i></a></div>
+                                </div>
+                              </div>
+
+                                    <!--<div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                      <div class="case_box">
+                                        <h3>りょうき歯科リクルートサイト</h3>
+                                        <figure><img src="images/data/ryouki_recruit.jpg">
+                                          <a href="#"><figcaption>
+                                            <p>サイトへ移動</p></figcaption>
+                                          </figure></a>
+                                          <dl>
+                                            <dt>コンセプト</dt>
+                                            <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                            <dt>担当作業</dt>
+                                            <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                            <dt>制作時間</dt>
+                                            <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                            <dt>工夫点</dt>
+                                            <dd>PHP英語切り替え以外すべて</dd>
+                                          </dl>
+                                          <div class="tosite"><a class="btn">サイトを見る</a></div>
+                                        </div>
+                                      </div>
+                                    </div>-->
+                                  </div>
+                                </div>
+                              </section>
+                              <!--ここまでsection2--> 
+
+                              <!--siction3ここから-->
+                              <section id="section3" class="target contents contents3">
+                                <div class="contents_inner">
+                                  <h2><i class="fas fa-laptop"></i>リーフレット制作事例</h2>
+                                  <div class="row">
+
+                                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                      <div class="case_box">
+                                        <h3>英語教室Ａ4チラシ</h3>
+                                        <figure><img src="images/data/reading_kids.jpg">
+                                         <a href="images/data/reading_kids.jpg" data-lightbox="leaflet" data-title="Reading_kids"><figcaption>
+                                          <p>画像を拡大</p></figcaption></a>
+                                        </figure>
+                                        <dl>
+                                          <dt>コンセプト</dt>
+                                          <dd>子供向けの教室のため、気軽に楽しく自然に学べるという内容を伝える</dd>
+                                          <dt>担当作業</dt>
+                                          <dd>デザイン、版下制作、出稿</dd>
+                                          <dt>制作時間</dt>
+                                          <dd>約10時間（写真撮影加工、修正を含む、）</dd>
+                                          <dt>工夫点</dt>
+                                          <dd>内容が多かったため枠取りをしつつも、内容が伝わるよう文字に強弱をつけました。</dd>
+                                        </dl>
+                                        <div class="tosite"><a href="images/data/reading_kids.jpg" data-lightbox="leaflet" data-title="Reading_kids" class="btn">画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                      </div>
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                      <div class="case_box">
+                                        <h3>治療説明会A４チラシ</h3>
+                                        <figure><img src="images/data/imp.jpg">
+                                         <a href="images/data/imp.jpg" data-lightbox="leaflet" data-title="治療説明会A４チラシ"><figcaption>
+                                          <p>画像を拡大</p></figcaption></a>
+                                        </figure>
+                                        <dl>
+                                          <dt>コンセプト</dt>
+                                          <dd>特に患者さんから質問の多い内容を箇条書きにして、無料で相談できることを訴求</dd>
+                                          <dt>担当作業</dt>
+                                          <dd>デザイン、版下制作、出稿</dd>
+                                          <dt>制作時間</dt>
+                                          <dd>約5時間（図の作成、写真撮影加工を含む）</dd>
+                                          <dt>工夫点</dt>
+                                          <dd>折り込みチラシとしてインパクトのある色使いを心がけ作成しました。</dd>
+                                        </dl>
+                                        <div class="tosite"><a href="images/data/imp.jpg" class="btn" data-lightbox="leaflet" data-title="治療説明会A４チラシ">画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                      </div>
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                      <div class="case_box">
+                                        <h3>医院見学会A４チラシ</h3>
+                                        <figure><img src="images/data/semmer_dh.jpg">
+                                          <a href="images/data/semmer_dh.jpg" data-lightbox="leaflet" data-title="医院見学会A４チラシ"><figcaption>
+                                           <p>画像を拡大</p></figcaption></a>
+                                         </figure>
+                                         <dl>
+                                          <dt>コンセプト</dt>
+                                          <dd>綺麗な新診療所を見学し、医療スタッフと話せる機会として楽しさ気軽さを表現</dd>
+                                          <dt>担当作業</dt>
+                                          <dd>デザイン、版下制作、出稿</dd>
+                                          <dt>制作時間</dt>
+                                          <dd>約5時間</dd>
+                                          <dt>工夫点</dt>
+                                          <dd>歯科衛生士向けに女性的な色合いと手書きのようなフォントと言葉遣いを使い気軽さを演出。</dd>
+                                        </dl>
+                                        <div class="tosite"><a href="images/data/semmer_dh.jpg" data-lightbox="leaflet" data-title="医院見学会A４チラシ" class="btn">画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                      </div>
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                      <div class="case_box">
+                                        <h3>不動産B3チラシ</h3>
+                                        <figure><img src="images/data/asukab3.jpg">
+                                          <a href="images/data/asukab3.jpg" data-lightbox="leaflet" data-title="不動産Ｂ3チラシ"><figcaption>
+                                            <p>画像を拡大</p></figcaption></a>
+                                          </figure>
+                                          <dl>
+                                            <dt>コンセプト</dt>
+                                            <dd>広々とした区画が伝わるように空撮を使用して、閑静な街を伝えています。</dd>
+                                            <dt>担当作業</dt>
+                                            <dd>デザイン、版下制作</dd>
+                                            <dt>制作時間</dt>
+                                            <dd>約16時間（修正を含む）</dd>
+                                            <dt>工夫点</dt>
+                                            <dd>秋のイメージに合わせ、全体の彩度を下げ、茶色掛けています。</dd>
+                                          </dl>
+                                          <div class="tosite"><a class="btn" href="images/data/asukab3.jpg" data-lightbox="leaflet" data-title="不動産Ｂ3チラシ"　>画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                        </div>
+                                      </div>
+
+                                      <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                        <div class="case_box">
+                                          <h3>不動産B4チラシ</h3>
+                                          <figure><img src="images/data/nagaodai_gray.jpg">
+                                            <a href="images/data/nagaodai_gray.jpg" data-lightbox="leaflet" data-title="不動産Ｂ4チラシ"><figcaption>
+                                              <p>画像を拡大</p></figcaption></a>
+                                            </figure>
+                                            <dl>
+                                              <dt>コンセプト</dt>
+                                              <dd>緑の遊歩道と採光の部屋を伝えるため、立地条件と写真をイメージ的に配置しました。</dd>
+                                              <dt>担当作業</dt>
+                                              <dd>デザイン、版下制作</dd>
+                                              <dt>制作時間</dt>
+                                              <dd>約8時間</dd>
+                                              <dt>工夫点</dt>
+                                              <dd>緑と光をテーマに協調させる部分以外の色を落とし、メリハリをつけています。</dd>
+                                            </dl>
+                                            <div class="tosite"><a class="btn" href="images/data/nagaodai_gray.jpg" data-lightbox="leaflet" data-title="不動産Ｂ4チラシ"　>画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                          </div>
+                                        </div>
+
+                                      </div>
+
+                                      <!-- ここはコンテンツ -->
+                                    </div>
+                                  </section>
+                                  <!--ここまでsection3--> 
+                                  <!--siction4ここから-->
+                                  <section id="section4" class="target contents contents4">
+                                    <div class="contents_inner">
+                                      <h2><i class="fas fa-laptop"></i>パンフレット制作事例</h2>
+                                      <div class="row">
+
+                                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                          <div class="case_box">
+                                            <h3>歯科医師求人パンフレット</h3>
+                                            <figure><img src="images/data/recruit_panf1-2.jpg">
+                                              <a href="images/data/recruit_panf2.pdf" target="blank"><figcaption>
+                                                <p>PDFへ</p></figcaption></a>
+                                              </figure>
+                                              <dl>
+                                                <dt>コンセプト</dt>
+                                                <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                <dt>担当作業</dt>
+                                                <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                <dt>制作時間</dt>
+                                                <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                <dt>工夫点</dt>
+                                                <dd>PHP英語切り替え以外すべて</dd>
+                                              </dl>
+                                              <div class="tosite"><a class="btn" href="images/data/recruit_panf2.pdf" target="blank">PDFへ<i class="fas fa-caret-right"></i></a></div>
+                                            </div>
+                                          </div>
+
+                                          <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                            <div class="case_box">
+                                              <h3>患者さん向け会報</h3>
+                                              <figure><img src="images/data/smail_news.jpg">
+                                                <a href="images/data/smile_news.compressed.pdf" target="blank"><figcaption>
+                                                  <p>PDFへ</p></figcaption></a>
+                                                </figure>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                                <div class="tosite"><a class="btn" href="images/data/smile_news.compressed.pdf" target="blank">PDFへ<i class="fas fa-caret-right"></i></a></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </section>
+                                      <!--ここまでsection4--> 
+                                      <!--siction5ここから-->
+                                      <section id="section5" class="target contents content5">
+                                        <div class="contents_inner">
+                                          <h2><i class="fas fa-laptop"></i>ムービー制作事例</h2>
+
+
+                                          <div class="row">
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>スマイルキッズ案内動画</h3>
+                                                <video width="100%" height="auto" controls="control" preload="none" controlslist="nodownload" poster="images/data/smilekids.jpg">
+                                                 <source src="images/data/smilekids.mp4" type="video/mp4">
+                                                  <p>※ご利用のブラウザでは再生することができません。</p>
+                                                </video>
+                                                <small>※再生ボタンを押すと動画が視聴できます。</small>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                              </div>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>歯科医院紹介サイネージ</h3>
+                                                <video width="100%" height="auto" controls="control" preload="none" controlslist="nodownload" poster="images/data/ryoki.jpg">
+                                                 <source src="images/data/ryoki.mp4" type="video/mp4">
+                                                  <p>※ご利用のブラウザでは再生することができません。</p>
+                                                </video>
+                                                <small>※再生ボタンを押すと動画が視聴できます。</small>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                              </div>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>新診療所建築報告</h3>
+                                                <video width="100%" height="auto" controls="control" preload="none" controlslist="nodownload" poster="images/data/construction.jpg">
+                                                 <source src="images/data/construction.mp4" type="video/mp4">
+                                                  <p>※ご利用のブラウザでは再生することができません。</p>
+                                                </video>
+                                                <small>※再生ボタンを押すと動画が視聴できます。</small>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </section>
+                                      <!--ここまでsection5--> 
+                                      <!--siction6ここから-->
+                                      <section id="section6" class="target contents content6">
+                                        <div class="contents_inner">
+                                          <h2><i class="fas fa-laptop"></i>その他制作事例</h2>
+
+
+                                          <div class="row">
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>治療説明用のイラストカット</h3>
+                                                <figure><img src="images/data/illust.jpg">
+                                                 <a href="images/data/illust.jpg" data-lightbox="other" data-title="治療説明用のイラストカット"><figcaption>
+                                                  <p>画像を拡大</p></figcaption></a>
+                                                </figure>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                                <div class="tosite"><a class="btn" href="images/data/illust.jpg" data-lightbox="other" data-title="治療説明用のイラストカット">画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                              </div>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>歯科医院封筒</h3>
+                                                <figure><img src="images/data/fuutou.jpg">
+                                                 <a href="images/data/fuutou.jpg" data-lightbox="other" data-title="歯科医院封筒"　><figcaption>
+                                                  <p>画像を拡大</p></figcaption></a>
+                                                </figure>
+                                                <dl>
+                                                  <dt>コンセプト</dt>
+                                                  <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                  <dt>担当作業</dt>
+                                                  <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                  <dt>制作時間</dt>
+                                                  <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                  <dt>工夫点</dt>
+                                                  <dd>PHP英語切り替え以外すべて</dd>
+                                                </dl>
+                                                <div class="tosite"><a class="btn" href="images/data/fuutou.jpg" data-lightbox="other" data-title="歯科医院封筒"　>画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                              </div>
+                                            </div>
+
+
+                                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 case">
+                                              <div class="case_box">
+                                                <h3>似顔絵イラスト</h3>
+                                                <figure><img src="images/data/nigaoe.jpg">
+                                                  <a href="images/data/nigaoe.jpg" data-lightbox="other" data-title="似顔絵イラスト"　><figcaption>
+                                                    <p>画像を拡大</p></figcaption></a>
+                                                  </figure>
+                                                  <dl>
+                                                    <dt>コンセプト</dt>
+                                                    <dd>会社の情報は最低限にして、パンフレットの代わりになるサイトをとの依頼があり、トップが商品一覧で商品情報がわかりやすいページを作成しました。</dd>
+                                                    <dt>担当作業</dt>
+                                                    <dd>IllustratorCS5、photoshopCS5.5 （言語）HTML、CSS、Bootstrap、Jquery</dd>
+                                                    <dt>制作時間</dt>
+                                                    <dd>約88時間（図の作成、写真撮影加工を含む）</dd>
+                                                    <dt>工夫点</dt>
+                                                    <dd>PHP英語切り替え以外すべて</dd>
+                                                  </dl>
+                                                  <div class="tosite"><a class="btn" href="images/data/nigaoe.jpg" data-lightbox="other" data-title="似顔絵イラスト"　>画像を拡大<i class="fas fa-caret-right"></i></a></div>
+                                                </div>
+                                              </div>                                                      
+                                            </div>
+                                          </div>
+                                        </section>
+
+
+                                      </div>
+                                      <!--ーここまでmain-->
+
+
+
+
+
+
+
+                                      <!--ーフッターここから-->
+                                      <div id="footer" >
+
+
+                                        <p class="copy alignright><small><br class="visible-xs visible-sm">
+                                          copyright © <script language="JavaScript">
+                                            mydate=new Date();
+                                            Ye=mydate.getFullYear()+"/";
+                                          document.write(Ye);</script>All Rights Reserved.</small></p>
+                                        </div>
+                                        <!--ーここまでfooter-->
+                                        <p class="page-top"><a href="#wrap"><i class="fa fa fa-chevron-up fa-2x" aria-hidden="true"></i></a></p>
+                                      </div>
+                                      <!--ーここまでwrap-->
+
+
+                                    </body>
+                                    </html>
